@@ -2,11 +2,15 @@
 
 An iPhone widget that shows how close you are to X's Original Content Rewards: **500K verified impressions in 90 days and 500 verified followers**. It looks like a post, comes in every Home Screen size, and sits on the Lock Screen too.
 
-<!-- TODO: demo video (lock screen → unlock → every size), then 2–3 screenshots -->
+<p align="center"><img src="media/demo.gif" width="320" alt="The widget on the Lock Screen, then on the Home Screen: it grows from large to extra large, and its numbers go up at each refresh"></p>
 
 It is built by Claude on your phone from one prompt, and fed every night by Grok. Setup takes about 10 minutes.
 
 ## What it shows
+
+![Small, the Lock Screen, extra large, large and medium](media/sizes.png)
+
+*The demo and the pictures run on sample numbers.*
 
 | Size | What's on it |
 |---|---|
