@@ -34,47 +34,53 @@ Claude on a Mac, every morning ────▶ tab "verified": verified impressi
 ## What you need
 
 - An iPhone with iOS 26.4 or later and the newest Claude app. Extra large needs iOS 27.
-- Grok, with Tasks.
+- Grok with Tasks and connectors (Google Drive, X).
 - A Google account.
 - Optional, for verified impressions without typing them: the Claude desktop app on a Mac.
 
 ## Setup
 
-### 1. Copy the sheet
+### 1. One message to Grok
 
-**[Make a copy of the template sheet](https://docs.google.com/spreadsheets/d/1KwtiRjMDSk5ZnIWU292VF118I9LQqLrh9K2CksjyKd4/copy)** (Google asks where to save it). Keep its 2 tabs, `X stats` and `verified`, and the column heads in row 1 as they are. Your copy's link is what the prompts below call `PASTE_YOUR_SHEET_LINK`.
-
-Rather start from scratch? Make a new Google Sheet with those 2 tabs, paste the heads from [`template/x-stats.csv`](template/x-stats.csv) and [`template/verified.csv`](template/verified.csv) into row 1, and set column A of both tabs to plain text (Format → Number → Plain text), so dates stay as Grok writes them.
-
-### 2. Let Grok fill it every night
-
-<!-- TODO: how Grok gets access to the sheet -->
-In Grok, create a **daily Task** for late evening with this prompt. Put in your handle, your time zone and your sheet's link.
+Open a new chat in Grok and send this as it is. Grok asks you to connect Google Drive (and X, if it isn't connected yet): tap **Connect**, and it goes on by itself. It makes the sheet, sets up a task for every night at 23:30 your time, and sends you the sheet's link. Keep it: the prompts below call it `PASTE_YOUR_SHEET_LINK`.
 
 ```text
-Every day at 23:30 (time zone: Europe/Berlin), look at today's stats of my X account @your_handle and add ONE new row at the bottom of the tab "X stats" in my Google Sheet PASTE_YOUR_SHEET_LINK
+Set up a nightly log of my X stats in Google Sheets. Do all of it in this chat:
 
-Columns, in this order (row 1 has these heads):
-A date: today, as YYYY-MM-DD
-B verified impressions today: leave empty
-C total verified followers: verified_followers_count from the X API
-D total followers
-E followers gained: since yesterday's row, like +3
-F post views gained today
-G posts today
-H replies + quotes today
-I bookmarks today
-J best post today: its link and its views, like https://x.com/i/status/1234567890 (343)
-K likes today
-L reposts today
+1. If my Google Drive or my X account isn't connected yet, ask me to connect it, then go on.
 
-Rules:
-- numbers only; if you can't see a number, leave the cell empty
-- never edit or delete earlier rows
-- never post, reply, like, repost or change anything on X
-```
+2. In my Google Drive, create a Google Sheet named "X stats" with 3 tabs. Row 1 of each tab holds the heads below, bold and frozen. Column A of every tab is plain text (post ids are too long for numbers). No other number formats: write plain numbers like 1207, never 1,207 or 1.207.
+- "X stats": date | verified impressions today | total verified followers | total followers | followers gained | post views gained today | posts today | replies + quotes today | bookmarks today | best post today | likes today | reposts today
+- "verified": captured_at | period | verified impressions | verified followers | all impressions | ok | note
+- "post snapshots": post_id | published_at | views | likes | reposts | replies + quotes | bookmarks | checked_at
 
-### 3. Make the widget in the Claude app
+3. Right now, fill "post snapshots" with my original posts from the last 7 days (no replies, no reposts) and their current counts. Don't add anything to "X stats" yet.
+
+4. Create a daily task at 23:30 my local time. Each run:
+- Read my profile, and my original posts from the last 7 days (no replies, no reposts) with their current counts.
+- "Gained" means: for each of those posts, its count now minus its count in "post snapshots" (for a post that isn't there yet, its whole count), all added up.
+- Add ONE row at the bottom of "X stats":
+  A date: today, as text YYYY-MM-DD
+  B verified impressions today: leave empty
+  C total verified followers: verified_followers_count from the X API
+  D total followers
+  E followers gained: D minus D of the row above (empty in the first row)
+  F post views gained today: views gained
+  G posts today: original posts I published after the checked_at in "post snapshots"
+  H replies + quotes today: replies + quotes gained
+  I bookmarks today: bookmarks gained
+  J best post today: the post with the most views gained, as https://x.com/i/status/<id> (<its views now>)
+  K likes today: likes gained
+  L reposts today: reposts gained
+- Then replace "post snapshots" with the current posts and counts.
+- If you can't get a number, leave its cell empty and say why in your report.
+- If "X stats" already has a row with today's date, don't add another.
+
+5. Rules: never edit or delete rows in "X stats", never write to "verified", and only read X: never post, reply, like, repost, follow, send messages or change settings.
+
+When it's done, send me the sheet's link, my followers and verified followers right now, and when the task runs first.
+
+### 2. Make the widget in the Claude app
 
 On your iPhone, turn on the **Google Sheets** connector in Claude. Then send Claude this, with your avatar attached:
 
@@ -89,7 +95,7 @@ Claude asks once to read your sheet: say yes. When the widget is ready:
 - **Home Screen:** add **Widgets** from Claude to your Home Screen in the size you like, then touch and hold it, tap **Edit Widget** and choose *road to X payouts*.
 - **Lock Screen:** touch and hold it, tap **Customize**, add **Widgets** from Claude, then tap it to choose *road to X payouts*.
 
-### 4. Verified impressions (pick one)
+### 3. Verified impressions (pick one)
 
 The pace line and the big number need your **verified** impressions. Grok can't see them, so:
 
@@ -112,15 +118,17 @@ captured_at (YYYY-MM-DD HH:MM, my time) | period ("last 90 days") | verified imp
 If X shows a login page or the numbers aren't there: write captured_at, leave the numbers empty, put ok = FALSE and the reason in note, then try once more a few minutes later.
 ```
 
-Without step 4 the widget still shows your verified followers (Grok writes them), your views and your week, and waits for the impressions.
+Without step 3 the widget still shows your verified followers (Grok writes them), your views and your week, and waits for the impressions.
 
 ## FAQ
 
 **Is my data shared anywhere?** No. It stays in your own sheet. The widget reads it through your own Claude connection, and the prompts let Grok and Claude only read X.
 
-**It says "waiting for numbers".** The `verified` tab has no row with `ok` = TRUE yet: see step 4.
+**It says "waiting for numbers".** The `verified` tab has no row with `ok` = TRUE yet: see step 3.
 
-**The bars are empty.** Grok writes once a night, so the first bar comes after its first run.
+**The bars are empty.** Grok writes once a night, so the first bar comes after its first run, the night you set it up.
+
+**Grok couldn't make the sheet?** [Make a copy of the template sheet](https://docs.google.com/spreadsheets/d/1KwtiRjMDSk5ZnIWU292VF118I9LQqLrh9K2CksjyKd4/copy) instead: it has the 3 tabs and heads. Then send Grok the same message with step 2 replaced by *"Use this Google Sheet: PASTE_YOUR_SHEET_LINK"*.
 
 **"check failed" under the bars?** The newest row in `verified` has `ok` = FALSE: X showed the Mac task a login page. It tries again, and the widget keeps the last good numbers.
 
