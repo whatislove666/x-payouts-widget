@@ -140,4 +140,4 @@ Without step 3 the widget still shows your verified followers (Grok writes them)
 
 Made by [@whatislovv_](https://x.com/whatislovv_) with Claude and Grok.
 
-<!-- TODO: license -->
+MIT license, see [LICENSE](LICENSE).
