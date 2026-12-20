@@ -42,10 +42,9 @@ Claude on a Mac, every morning ────▶ tab "verified": verified impressi
 
 ### 1. Copy the sheet
 
-<!-- TODO: link to the template sheet's /copy address -->
-Make a copy of the **template sheet**. Keep its 2 tabs, `X stats` and `verified`, and the column heads in row 1 as they are.
+**[Make a copy of the template sheet](https://docs.google.com/spreadsheets/d/1KwtiRjMDSk5ZnIWU292VF118I9LQqLrh9K2CksjyKd4/copy)** (Google asks where to save it). Keep its 2 tabs, `X stats` and `verified`, and the column heads in row 1 as they are. Your copy's link is what the prompts below call `PASTE_YOUR_SHEET_LINK`.
 
-No template link here yet? Make a new Google Sheet with those 2 tabs and paste the heads from [`template/x-stats.csv`](template/x-stats.csv) and [`template/verified.csv`](template/verified.csv) into row 1.
+Rather start from scratch? Make a new Google Sheet with those 2 tabs, paste the heads from [`template/x-stats.csv`](template/x-stats.csv) and [`template/verified.csv`](template/verified.csv) into row 1, and set column A of both tabs to plain text (Format → Number → Plain text), so dates stay as Grok writes them.
 
 ### 2. Let Grok fill it every night
 
