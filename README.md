@@ -83,16 +83,18 @@ Set up a nightly log of my X stats in Google Sheets. Do all of it in this chat:
 5. Rules: never edit or delete rows in "X stats", never write to "verified", and only read X: never post, reply, like, repost, follow, send messages or change settings.
 
 When it's done, send me the sheet's link, my followers and verified followers right now, and when the task runs first.
+```
 
 ### 2. Make the widget in the Claude app
 
 On your iPhone, turn on the **Google Sheets** connector in Claude. Then send Claude this, with your avatar attached:
 
 ```text
-Make me a Home Screen and Lock Screen widget "road to X payouts", the same as in github.com/whatislove666/x-payouts-widget. Follow widget/widget.js there for the design and the code, and change only what is mine:
+Make me a Home Screen and Lock Screen widget "road to X payouts", the same as in github.com/whatislove666/x-payouts-widget. Follow its code for the design and everything else: https://raw.githubusercontent.com/whatislove666/x-payouts-widget/main/widget/widget.js
+Change only what is mine:
 - SHEET: my Google Sheet, through Google Sheets: PASTE_YOUR_SHEET_LINK
 - HANDLE: my X handle, @your_handle
-- PAL and PIX: the attached picture, made into 40 x 40 squares the way tools/avatar_grid.py does it. No picture attached: leave them empty, and the widget shows the first letter of my handle.
+- PAL and PIX: the attached picture, made into 40 x 40 squares the way https://raw.githubusercontent.com/whatislove666/x-payouts-widget/main/tools/avatar_grid.py does it. No picture attached: leave them empty, and the widget shows the first letter of my handle.
 ```
 
 Claude asks once to read your sheet: say yes. When the widget is ready:
